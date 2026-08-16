@@ -89,14 +89,19 @@
     }
 
     .card__title {
-      font-size: 22px;
       margin: 25px 0 15px;
+    }
+
+    .card__title h1 {
+      font-size: 22px;
       color: hsl(0, 0%, 100%);
       cursor: pointer;
       transition: color 0.3s ease;
+      font-weight: 600;
+      line-height: 1.3;
     }
 
-    .card__title:hover {
+    .card__title:hover h1 {
       color: hsl(178, 100%, 50%);
     }
 
@@ -203,7 +208,9 @@
       <img class="card__images-view" src="./images/icon-view.svg" alt="" aria-hidden="true">
     </div>
 
-    <h1 class="card__title">Equilibrium #3429</h1>
+    <div class="card__title">
+      <h1>Equilibrium #3429</h1>
+    </div>
     <p class="card__description">Our Equilibrium collection promotes balance and calm.</p>
 
     <div class="card__time">
@@ -227,7 +234,7 @@
 
   <footer class="attribution">
     Challenge by <a href="https://www.crio.do" target="_blank" rel="noopener noreferrer">Crio</a>.
-    Coded by <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    Coded by <a href="https://github.com/vishal470" target="_blank" rel="noopener noreferrer">GitHub</a>.
   </footer>
 </body>
 
