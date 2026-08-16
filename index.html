@@ -12,7 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
   <title>Frontend Mentor | NFT preview card component</title>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   <style>
     * {
       margin: 0;
@@ -22,182 +21,221 @@
 
     body {
       display: flex;
-      position: relative;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       width: 100%;
-      height: 100vh;
+      min-height: 100vh;
       font-family: "Outfit", sans-serif;
       font-size: 18px;
       background-color: hsl(217, 54%, 11%);
       color: hsl(215, 51%, 70%);
+      padding: 32px 16px;
     }
 
-    .preview-card {
+    .card {
       max-width: 360px;
+      width: 100%;
       padding: 25px;
       background-color: hsl(216, 50%, 16%);
       border-radius: 15px;
+      box-shadow: 0 24px 40px rgba(0, 0, 0, 0.2);
     }
 
-    .preview-card-image {
-      width: 100%;
-      background-image: url("./images/image-equilibrium.jpg");
-      background-size: 100%;
-      border-radius: 10px;
-      padding-top: 100%;
-      cursor: pointer;
+    .card__images {
       position: relative;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: hsl(178, 100%, 50%);
     }
 
-    .image-hover {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .card__image {
+      display: block;
       width: 100%;
-      height: 100%;
+      border-radius: 10px;
+      transition: opacity 0.3s ease;
+    }
+
+    .card__images-layer {
+      position: absolute;
+      inset: 0;
       background-color: hsl(178, 100%, 50%);
       opacity: 0;
       border-radius: 10px;
-      transition: 0.3s opacity;
+      transition: opacity 0.3s ease;
     }
 
-    .icon-view {
+    .card__images-view {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       opacity: 0;
-      transition: 0.3s opacity;
+      transition: opacity 0.3s ease;
     }
 
-    .preview-card-image:hover .image-hover {
+    .card__images:hover .card__image {
+      opacity: 0.75;
+    }
+
+    .card__images:hover .card__images-layer {
       opacity: 0.5;
     }
 
-    .preview-card-image:hover .icon-view {
+    .card__images:hover .card__images-view {
       opacity: 1;
     }
 
-    .preview-card-title {
-      font-size: 22px;
-      margin: 25px 0;
-      color: hsl(0, 0%, 100%);
-      cursor: pointer;
-      transition: 0.3s color;
+    .card__title {
+      margin: 25px 0 15px;
     }
 
-    .preview-card-title:hover {
+    .card__title h1 {
+      font-size: 22px;
+      color: hsl(0, 0%, 100%);
+      cursor: pointer;
+      transition: color 0.3s ease;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .card__title:hover h1 {
       color: hsl(178, 100%, 50%);
     }
 
-    .preview-card-description {
+    .card__description {
       font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 20px;
     }
 
-    .value-info {
+    .card__time {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 25px 0;
+      margin: 20px 0;
       font-size: 16px;
+      gap: 12px;
     }
 
-    .eth {
+    .card__time-left,
+    .card__time-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 24px;
+    }
+
+    .card__time-left {
       color: hsl(178, 100%, 50%);
+      font-weight: 600;
     }
 
-    .eth-icon,
-    .days-left-icon {
-      position: relative;
-      top: 3px;
-      margin-right: 6px;
+    .card__time-right {
+      color: hsl(215, 51%, 70%);
     }
 
-    .line {
+    .card__time-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+    }
+
+    .card__divider {
       background-color: hsl(215, 32%, 27%);
       height: 1px;
       border: 0;
     }
 
-    .author {
+    .card__creator {
       display: flex;
       justify-content: flex-start;
       align-items: center;
       font-size: 16px;
-      gap: 20px;
-      margin: 25px 0 0 0;
+      gap: 16px;
+      margin: 20px 0 0;
     }
 
-    .author-avatar {
-      width: 30px;
+    .card__creator-avatar {
+      width: 32px;
       border: 1px solid hsl(0, 0%, 100%);
       border-radius: 50%;
     }
 
-    .author-link {
+    .card__creator-text {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .card__creator-name {
       color: hsl(0, 0%, 100%);
-      transition: 0.3s color;
+      transition: color 0.3s ease;
       cursor: pointer;
     }
 
-    .author-link:hover {
+    .card__creator-name:hover {
       color: hsl(178, 100%, 50%);
     }
 
-    footer {
-      position: absolute;
-      bottom: 1em;
-      font-size: 11px;
-    }
-
-    footer a {
-      color: hsl(228, 45%, 44%);
-    }
-
-    @media (max-width: 390px) {
-      .preview-card {
-        max-width: 320px;
-        margin: 30px 0 0 0;
-      }
-    }
-
     .attribution {
+      margin-top: 20px;
       font-size: 11px;
       text-align: center;
+      color: hsl(215, 51%, 70%);
     }
 
     .attribution a {
       color: hsl(228, 45%, 44%);
     }
+
+    @media (max-width: 390px) {
+      .card {
+        max-width: 320px;
+      }
+    }
   </style>
 </head>
 
 <body>
+  <main class="card">
+    <div class="card__images">
+      <img class="card__image" src="./images/image-equilibrium.jpg" alt="Equilibrium NFT preview">
+      <div class="card__images-layer" aria-hidden="true"></div>
+      <img class="card__images-view" src="./images/icon-view.svg" alt="" aria-hidden="true">
+    </div>
 
-  <main class="preview-card">
-    <div class="preview-card-image">
-      <div class="image-hover"></div>
-      <img class="icon-view" src="./images/icon-view.svg">
+    <div class="card__title">
+      <h1>Equilibrium #3429</h1>
     </div>
-    <h1 class="preview-card-title">Equilibrium #3429</h1>
-    <p class="preview-card-description">Our Equilibrium collection promotes balance and calm.</p>
-    <div class="value-info">
-      <p class="eth"><span><img class="eth-icon" src="./images/icon-ethereum.svg"></span>0.041 ETH</p>
-      <p class="days-left"><span><img class="days-left-icon" src="./images/icon-clock.svg"></span>3 days left</p>
+    <p class="card__description" id="info">Our Equilibrium collection promotes balance and calm.</p>
+
+    <div class="card__time">
+      <div class="card__time-left">
+        <img class="card__time-icon" src="./images/icon-ethereum.svg" alt="Ethereum icon">
+        <span>0.041 ETH</span>
+      </div>
+      <div class="card__time-right">
+        <img class="card__time-icon" src="./images/icon-clock.svg" alt="Clock icon">
+        <span>3 days left</span>
+      </div>
     </div>
-    <hr class="line">
-    <div class="author">
-      <picture><img src="./images/image-avatar.png" class="author-avatar"></picture>
-      <p class="created">Creation of <span class="author-link">Jules Wyvern</span></p>
+
+    <hr class="card__divider">
+
+    <div class="card__creator">
+      <img src="./images/image-avatar.png" class="card__creator-avatar" alt="Vishal Sharma avatar">
+      <p class="card__creator-text"><span>Creation of</span> <span class="card__creator-name">Vishal Sharma</span></p>
     </div>
   </main>
 
-  <!-- <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
-    Coded by <a href="#">Vishal</a>.
-  </div> -->
+  <footer class="attribution">
+    Challenge by <a href="https://www.crio.do" target="_blank" rel="noopener noreferrer">Crio</a>.
+    Coded by <a href="https://www.github.com/vishal470" target="_blank" rel="noopener noreferrer">Vishal Sharma</a>.
+  </footer>
 </body>
 
 </html>
